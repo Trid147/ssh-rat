@@ -56,11 +56,3 @@ Inside the session mode, you can type standard OS commands (`dir`, `whoami`, `ip
 
 ## 🛠️ Technical Details & Architecture
 Unlike traditional reverse SSH setups that require an active `sshd` daemon running on the target machine, this tool implements a custom `paramiko.ServerInterface` on the control server and handles command execution directly via Python's `subprocess` engine on the client. Traffic routing behaves completely synchronously (1 Request -> 1 Encrypted Reply), eliminating buffer desynchronization bugs.
-
-## 🗺️ Future Roadmap
-The project is actively being developed. The following features are planned for future releases:
-
-- [x] **Secure File Transfer (SFTP Engine):** Native `download` and `upload` command handlers to easily exfiltrate or deliver files between the server and clients.
-- [x] **Stealth Mode Deployment:** Integrating WinAPI compiler modifications (`pyinstaller --noconsole`) and window-hiding subroutines to run the client completely as a background service.
-- [x] **System Persistence:** Automated registry integration (`CurrentVersion\Run`) and hidden directory staging to ensure the client automatically boots with the host OS.
-- [x] **Interactive Dynamic Menu:** Upgrading the main menu loop to asynchronously refresh when a client drops or joins without requiring manual inputs.
