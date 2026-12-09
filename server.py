@@ -7,6 +7,7 @@ import os
 import sys
 import select
 import logging
+from paramiko import message
 from paramiko.common import OPEN_FAILED_ADMINISTRATIVELY_PROHIBITED, OPEN_SUCCEEDED, AUTH_SUCCESSFUL
 from pathlib import Path
 from prompt_toolkit import PromptSession
@@ -176,6 +177,32 @@ def start_management(client_info):
                                 print(f'[+] Screenshot saved locally as: {file_name}\n')
                             except Exception as e:
                                 print(f'[-] Error saving screenshot on server: {e}')
+
+                        elif command == 'web':
+                            try:
+                                msg_text = result.decode('utf-8', errors='ignore')
+                                print(msg_text)
+
+                                if 'Failed' in msg_text: continue
+
+                                file_name = msg_text.split()[1]
+                                save_path = Path(CWD / file_name)
+
+                                len_bytes = b''
+                                while not len_bytes.endswith(b'\n'):
+                                    len_bytes += chan.recv(1)
+                                img_size = int(len_bytes.decode('utf-8').strip())
+
+                                img_data = b''
+                                while len(img_data) < img_size:
+                                    img_data += chan.recv(img_size - len(img_data))
+
+                                with open(save_path, 'wb') as file:
+                                    file.write(img_data)
+                                print(f'[+] Web screenshot saved locally as: {file_name}\n')
+                                
+                            except Exception as e:
+                                print(f'[-] Error saving web screenshot.')
                         else:
                             print(result.decode('utf-8', errors='ignore'), end='')
             else:
