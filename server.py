@@ -185,7 +185,7 @@ def start_management(client_info):
 
                                 if 'Failed' in msg_text: continue
 
-                                file_name = msg_text.split()[1]
+                                file_name = msg_text.split()[2]
                                 save_path = Path(CWD / file_name)
 
                                 len_bytes = b''
