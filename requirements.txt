@@ -8,3 +8,4 @@ pycparser==3.0
 PyNaCl==1.6.2
 prompt_toolkit==3.0.53
 opencv-python==4.10.0.84
+pyttsx3==2.99
